@@ -121,6 +121,7 @@ export function ChangeMakers() {
               src={img('children-mud')}
               alt="Two small children sitting close together outdoors"
               caption="Rakshera, where the work starts with the youngest"
+              clip
             />
             <div>
               <Quote
@@ -254,6 +255,7 @@ export function ChangeMakers() {
                 alt="A painted mural of a peacock on a school wall"
                 caption="A school should look like it belongs to the place"
                 ratio="square"
+                clip
               />
             </div>
           </div>

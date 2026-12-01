@@ -51,58 +51,56 @@ const PLANS = [
 export function Home() {
   return (
     <div className="page">
-      <section className="hero">
-        <div className="shell hero__grid">
-          <div>
-            <p className="eyebrow" data-reveal>
-              Ganaur, Sonipat · Working since 2012
-            </p>
-            <h1 className="hero__title" data-reveal data-reveal-delay="0.05">
-              Every child a <em>choice</em>, every child a <em>voice</em>.
-            </h1>
-            <p className="hero__lede" data-reveal data-reveal-delay="0.15">
-              Umang is an alternative education school where democratic values are not
-              taught but practised — in classrooms, in elections, in the garden, and in the
-              villages around us.
-            </p>
-            <div className="hero__actions" data-reveal data-reveal-delay="0.2">
-              <Link className="btn btn--clay" to="/support">
-                Support Umang
-              </Link>
-              <Link className="btn btn--ghost" to="/umang/history">
-                Our journey
-              </Link>
+      <section className="hero hero--bleed">
+        <img
+          className="hero__bg"
+          src={img('circle-rope')}
+          alt="Children sitting in a circle on the ground, holding a rope together"
+          data-parallax="8"
+          style={{ height: '112%' }}
+        />
+        <div className="shell">
+          <p className="eyebrow" data-reveal>
+            Ganaur, Sonipat · Working since 2012
+          </p>
+          <h1 className="hero__title" data-reveal data-reveal-delay="0.05">
+            Every child a <em>choice</em>,
+            <br />
+            every child a <em>voice</em>.
+          </h1>
+          <p className="hero__lede" data-reveal data-reveal-delay="0.15">
+            Umang is an alternative education school where democratic values are not taught
+            but practised — in classrooms, in elections, in the garden, and in the villages
+            around us.
+          </p>
+          <div className="hero__actions" data-reveal data-reveal-delay="0.2">
+            <Link className="btn btn--clay" to="/support">
+              Support Umang
+            </Link>
+            <Link className="btn btn--ghost" to="/umang/history">
+              Our journey
+            </Link>
+          </div>
+          <dl className="hero__meta" data-reveal data-reveal-delay="0.28">
+            <div>
+              <dt>Students</dt>
+              <dd>130 across three schools</dd>
             </div>
-            <dl className="hero__meta" data-reveal data-reveal-delay="0.25">
-              <div>
-                <dt>Students</dt>
-                <dd>130 across three schools</dd>
-              </div>
-              <div>
-                <dt>Teachers & volunteers</dt>
-                <dd>7 full-time, 4 volunteers</dd>
-              </div>
-              <div>
-                <dt>At the brick kilns</dt>
-                <dd>~350 children, 10 pathshalas</dd>
-              </div>
-            </dl>
-          </div>
-
-          <div className="hero__media" data-reveal data-reveal-delay="0.1">
-            <img
-              src={img('circle-rope')}
-              alt="Children sitting in a circle on the ground, holding a rope together"
-            />
-            <p className="hero__caption">
-              Circle time at Umang — everyone in the room, everyone with a say.
-            </p>
-          </div>
+            <div>
+              <dt>Teachers & volunteers</dt>
+              <dd>7 full-time, 4 volunteers</dd>
+            </div>
+            <div>
+              <dt>At the brick kilns</dt>
+              <dd>~350 children, 10 pathshalas</dd>
+            </div>
+          </dl>
         </div>
       </section>
 
       <Marquee
         items={['Equity', 'Justice', 'Dignity', 'Freedom', 'Love', 'Learning by doing']}
+        infinite
       />
 
       <section className="section">
@@ -319,13 +317,13 @@ export function Home() {
         <div className="shell" style={{ marginTop: 'clamp(1.5rem, 3vw, 2.5rem)' }}>
           <div className="gocm-facts" style={{ color: 'var(--ink)' }}>
             {GOCM_FACTS.map((f) => (
-              <div className="gocm-fact" key={f.label} style={{ borderColor: 'rgba(22,33,27,0.2)' }}>
+              <div className="gocm-fact" key={f.label} style={{ borderColor: 'rgba(231,123,90,0.4)' }}>
                 <strong>{f.value}</strong>
                 <span style={{ color: 'var(--ink-faint)' }}>{f.label}</span>
               </div>
             ))}
           </div>
-          <div className="hero__actions">
+          <div className="hero__actions" data-reveal data-reveal-delay="0.1">
             <Link className="btn" to="/generation-of-change-makers">
               Enter the project
             </Link>

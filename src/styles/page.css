@@ -1,0 +1,70 @@
+/* ---------------- page transition (same-plane flow) ---------------- */
+
+/* Keep a fixed-tall document so the whole route feels like one surface,
+   not a jump. Layout controls the actual scroll height per page. */
+html {
+  scroll-behavior: auto;
+}
+
+/* Offset container so the fixed header never covers the first section. */
+.page {
+  padding-top: 72px;
+}
+
+/* One continuous site shell. The <main> pages are 100vh frames inside
+   a longer document, so going forward reads as the next pieces snapping
+   into the same surface rather than a jump between pages. */
+.page-frame {
+  position: relative;
+  width: 100%;
+  min-height: 100svh;
+  background: var(--paper);
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Initial painted state before GSAP finishes placing the frame. */
+.page-frame[data-placing] {
+  opacity: 0;
+  transform: translateY(6vh) scale(0.992);
+  will-change: transform, opacity;
+}
+
+/* Reuse the layout tokens so in-page sections keep their vertical rhythm
+   inside the frame. */
+.shell {
+  width: 100%;
+  max-width: var(--width);
+  margin-inline: auto;
+  padding-inline: var(--pad);
+}
+
+.section {
+  padding-block: clamp(3.5rem, 9vw, 9rem);
+  position: relative;
+}
+
+.section--tight {
+  padding-block: clamp(2.5rem, 6vw, 6rem);
+}
+
+.section--edge {
+  border-top: var(--rule);
+}
+
+/* Focus lock used only during the page-change transition, if we ever need
+   it. The route change itself is coordinated from Layout instead. */
+.scroll-lock {
+  overflow: hidden;
+  position: fixed;
+  inset: 0;
+}
+
+/* Respect reduced motion: no entrance transform, no delay. */
+@media (prefers-reduced-motion: reduce) {
+  .page-frame[data-placing] {
+    opacity: 1;
+    transform: none;
+  }
+}

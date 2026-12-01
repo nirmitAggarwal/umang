@@ -418,10 +418,13 @@ export function SchoolingHighlights() {
         crumbs={[CRUMB, { label: 'Schooling Highlights' }]}
       />
 
-      {HIGHLIGHTS.map((practice, index) => (
+      {HIGHLIGHTS.map((practice, index) => {
+        const tones = ['', 'tone-forest', 'tone-paper-deep', 'tone-clay']
+        const tone = tones[index % tones.length]
+        return (
         <section
           key={practice.slug}
-          className={`section ${index % 2 === 1 ? 'tone-paper-deep' : ''}`}
+          className={`section ${tone}`}
           id={practice.slug}
         >
           <div className="shell">
@@ -445,11 +448,13 @@ export function SchoolingHighlights() {
                 src={img(practice.image)}
                 alt={practice.title}
                 ratio={index % 2 === 1 ? 'square' : 'tall'}
+                clip
               />
             </div>
           </div>
         </section>
-      ))}
+        )
+      })}
 
       <CTABand
         eyebrow="See it for yourself"
@@ -475,11 +480,11 @@ export function OutOfSchool() {
           data-parallax="12"
         />
         <div className="shell">
-          <p className="eyebrow">Out-of-School Classes</p>
-          <h1 className="hero__title">
+          <p className="eyebrow" data-reveal>Out-of-School Classes</p>
+          <h1 className="hero__title" data-reveal data-reveal-delay="0.05">
             350 children who could not go to school. So the school went to them.
           </h1>
-          <p className="hero__lede" style={{ marginTop: '1.5rem' }}>
+          <p className="hero__lede" style={{ marginTop: '1.5rem' }} data-reveal data-reveal-delay="0.15">
             Their parents migrated to work at brick factories. Umang’s teachers went with
             them — and will keep going when the families move again.
           </p>
@@ -516,12 +521,14 @@ export function OutOfSchool() {
             src={img('learning-at-kiln')}
             alt="Children writing at a makeshift learning space near brick kilns"
             caption="A class beside the kiln"
+            clip
           />
           <Figure
             src={img('chalkboard')}
             alt="Two children explaining their work on a chalkboard"
             caption="Foundational literacy and numeracy, taught through play"
             ratio="square"
+            clip
           />
         </div>
       </section>

@@ -16,12 +16,12 @@ export function PageHead({
     <header className="page-head">
       <div className="shell">
         {crumbs && <Breadcrumbs items={crumbs} />}
-        <p className="eyebrow">{eyebrow}</p>
-        <h1 className="page-head__title" data-reveal>
+        <p className="eyebrow" data-reveal>{eyebrow}</p>
+        <h1 className="page-head__title" data-reveal data-reveal-delay="0.05">
           {title}
         </h1>
         {lede && (
-          <p className="lede page-head__lede" data-reveal data-reveal-delay="0.1">
+          <p className="lede page-head__lede" data-reveal data-reveal-delay="0.15">
             {lede}
           </p>
         )}
@@ -84,6 +84,7 @@ export function Figure({
   ratio = 'wide',
   className = '',
   parallax,
+  clip,
 }: {
   src: string
   alt: string
@@ -91,9 +92,10 @@ export function Figure({
   ratio?: 'wide' | 'portrait' | 'square' | 'tall'
   className?: string
   parallax?: number
+  clip?: boolean
 }) {
   return (
-    <figure className={className} data-reveal>
+    <figure className={className} data-reveal data-clip={clip ? 'true' : undefined}>
       <div className={`frame frame--${ratio}`}>
         <img
           src={src}
@@ -216,13 +218,29 @@ export function CopyRow({ label, value }: { label: string; value: string }) {
   )
 }
 
-export function Marquee({ items }: { items: string[] }) {
-  const track = [...items, ...items]
+export function Marquee({
+  items,
+  infinite = true,
+  gap = 2.5,
+  delimiter = '•',
+}: {
+  items: string[]
+  infinite?: boolean
+  gap?: number | string
+  delimiter?: string
+}) {
+  const track = [...items, ...items, ...items]
+  const gapCss = typeof gap === 'number' ? `${gap}rem` : gap
   return (
-    <div className="marquee" aria-hidden="true">
-      <div className="marquee__track">
+    <div className={"marquee" + (infinite ? ' marquee--infinite' : '')} aria-hidden="true">
+      <div
+        className="marquee__track"
+        style={{ gap: gapCss }}
+      >
         {track.map((item, i) => (
-          <span key={i}>{item}</span>
+          <span key={i} data-marquee-delim={delimiter}>
+            {item}
+          </span>
         ))}
       </div>
     </div>

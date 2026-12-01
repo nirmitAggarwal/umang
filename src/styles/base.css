@@ -55,37 +55,38 @@
 }
 
 :root {
-  --paper: #f7f2e6;
-  --paper-deep: #ece2cf;
+  --paper: #f5efe2;
+  --paper-deep: #ece3cf;
   --paper-edge: #e0d4bd;
-  --ink: #16211b;
-  --ink-soft: #4c5348;
-  --ink-faint: #7d8377;
-  --forest: #14342a;
-  --forest-deep: #0d2419;
-  --clay: #b34a2b;
-  --clay-deep: #8f3a20;
-  --marigold: #e3a33c;
-  --sage: #c3cdb4;
+  --ink: #1a2620;
+  --ink-soft: #4a5549;
+  --ink-faint: #7a8377;
+  --forest: #1f4a3a;
+  --forest-deep: #12261d;
+  --clay: #c45a32;
+  --clay-deep: #a84526;
+  --marigold: #d9a441;
+  --sage: #9ab090;
+  --earth: #7a6a4e;
 
   --serif: 'Wittgenstein', 'Iowan Old Style', Georgia, serif;
   --sans: 'Open Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --mono: 'Iosevka Charon', ui-monospace, 'SFMono-Regular', monospace;
 
-  --pad: clamp(1.25rem, 4.5vw, 4.5rem);
+  --pad: clamp(1.25rem, 5vw, 5rem);
   --width: 1320px;
   --radius: 2px;
-  --rule: 1px solid rgba(22, 33, 27, 0.16);
-  --rule-light: 1px solid rgba(247, 242, 230, 0.22);
+  --rule: 1px solid rgba(26, 38, 32, 0.18);
+  --rule-light: 1px solid rgba(245, 239, 226, 0.22);
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 
   --step--1: clamp(0.78rem, 0.75rem + 0.15vw, 0.86rem);
   --step-0: clamp(0.98rem, 0.95rem + 0.2vw, 1.08rem);
   --step-1: clamp(1.15rem, 1.05rem + 0.5vw, 1.4rem);
-  --step-2: clamp(1.45rem, 1.25rem + 1vw, 2rem);
-  --step-3: clamp(1.9rem, 1.5rem + 2vw, 3rem);
-  --step-4: clamp(2.4rem, 1.7rem + 3.4vw, 4.4rem);
-  --step-5: clamp(3rem, 1.9rem + 5.6vw, 7rem);
+  --step-2: clamp(1.45rem, 1.25rem + 1vw, 2.2rem);
+  --step-3: clamp(2rem, 1.5rem + 2.4vw, 3.4rem);
+  --step-4: clamp(2.6rem, 1.8rem + 3.6vw, 5rem);
+  --step-5: clamp(3.4rem, 2rem + 6.2vw, 9rem);
 }
 
 *,
@@ -121,7 +122,7 @@ img {
 
 a {
   color: inherit;
-  text-decoration-color: rgba(179, 74, 43, 0.4);
+  text-decoration-color: rgba(231, 123, 90, 0.4);
   text-underline-offset: 0.2em;
 }
 
@@ -170,12 +171,12 @@ p:last-child {
 }
 
 ::selection {
-  background: var(--marigold);
-  color: var(--ink);
+  background: var(--clay);
+  color: var(--paper);
 }
 
 :focus-visible {
-  outline: 2px solid var(--clay);
+  outline: 2px solid var(--ink);
   outline-offset: 3px;
 }
 
@@ -189,12 +190,12 @@ p:last-child {
 }
 
 .section {
-  padding-block: clamp(3.5rem, 8vw, 8rem);
+  padding-block: clamp(3.5rem, 9vw, 9rem);
   position: relative;
 }
 
 .section--tight {
-  padding-block: clamp(2.5rem, 5vw, 5rem);
+  padding-block: clamp(2.5rem, 6vw, 6rem);
 }
 
 .section--edge {
@@ -314,12 +315,12 @@ p:last-child {
   transform: translateY(-2px);
   background: var(--clay);
   border-color: var(--clay);
-  color: #fff8ee;
+  color: var(--paper);
 }
 
 .btn--clay {
   --btn-bg: var(--clay);
-  --btn-fg: #fff6ea;
+  --btn-fg: var(--paper);
 }
 
 .btn--clay:hover {
@@ -330,7 +331,7 @@ p:last-child {
 .btn--ghost {
   --btn-bg: transparent;
   --btn-fg: currentColor;
-  border-color: rgba(22, 33, 27, 0.35);
+  border-color: rgba(26, 38, 32, 0.35);
 }
 
 .tone-forest .btn--ghost,
@@ -340,8 +341,8 @@ p:last-child {
 }
 
 .btn--ghost:hover {
-  background: var(--ink);
-  border-color: var(--ink);
+  background: var(--forest);
+  border-color: var(--forest);
   color: var(--paper);
 }
 
@@ -379,14 +380,14 @@ p:last-child {
   position: fixed;
   inset: 0 0 auto;
   z-index: 60;
-  background: color-mix(in srgb, var(--paper) 88%, transparent);
+  background: color-mix(in srgb, var(--paper) 84%, transparent);
   backdrop-filter: blur(14px) saturate(120%);
   border-bottom: 1px solid transparent;
   transition: border-color 0.4s var(--ease), background 0.4s var(--ease);
 }
 
 .site-header[data-scrolled='true'] {
-  border-bottom-color: rgba(22, 33, 27, 0.14);
+  border-bottom-color: rgba(26, 38, 32, 0.14);
 }
 
 .header-inner {
@@ -517,7 +518,7 @@ p:last-child {
   width: min(64rem, 84vw);
   background: var(--paper);
   border: var(--rule);
-  box-shadow: 0 30px 60px -30px rgba(13, 36, 25, 0.35);
+  box-shadow: 0 30px 60px -30px rgba(26, 38, 32, 0.35);
   padding: clamp(1.4rem, 2.4vw, 2.2rem);
   display: grid;
   grid-template-columns: 1.15fr 1.15fr 1fr;
@@ -554,7 +555,7 @@ p:last-child {
 .mega__link {
   display: block;
   padding: 0.55rem 0;
-  border-bottom: 1px solid rgba(22, 33, 27, 0.08);
+  border-bottom: 1px solid rgba(26, 38, 32, 0.08);
   color: var(--ink);
   text-decoration: none;
   font-family: var(--serif);
@@ -716,7 +717,7 @@ p:last-child {
   padding: 0.55rem 0;
   font-size: 0.98rem;
   color: var(--ink-soft);
-  border-bottom: 1px solid rgba(22, 33, 27, 0.07);
+  border-bottom: 1px solid rgba(26, 38, 32, 0.07);
 }
 
 .mobile-sub a[data-active='true'] {
