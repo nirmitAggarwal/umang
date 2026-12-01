@@ -1,3 +1,51 @@
+export const ROAD_MILESTONES = [
+  {
+    year: '2012',
+    title: 'Beginnings',
+    text: '32 children, 2 teachers, at an orphanage.',
+  },
+  {
+    year: '2013',
+    title: 'First-generation learners',
+    text: 'Children of the Dakkot community.',
+  },
+  {
+    year: '2015',
+    title: 'Our own methods',
+    text: 'Alternative ways to teach older first-time learners.',
+  },
+  {
+    year: '2017',
+    title: 'Open to all',
+    text: 'Umang opens its gates to every child.',
+  },
+  {
+    year: '2022',
+    title: 'A democratic school',
+    text: 'Equity, justice, dignity, freedom and love at the core.',
+  },
+  {
+    year: '2023',
+    title: 'Beyond our walls',
+    text: 'First Maati Pathshala; student agency with Akanksha Foundation.',
+  },
+  {
+    year: '2024',
+    title: 'Reaching further',
+    text: 'Evening School, Bega pre-school, The Circle incubation.',
+  },
+  {
+    year: '2025',
+    title: 'Rakshera',
+    text: 'Land bought, pre-school opens, joins The Agency Collective.',
+  },
+  {
+    year: '2026',
+    title: 'A rural ecosystem',
+    text: 'Bal Panchayat, library, sports ground and a learning hub.',
+  },
+]
+
 export const JOURNEY = [
   {
     year: '2012',

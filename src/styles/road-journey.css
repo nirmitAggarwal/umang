@@ -1,0 +1,535 @@
+/* ---------------------------------------------------------------
+   The road — homepage preview and full History timeline
+---------------------------------------------------------------- */
+
+.road-journey {
+  position: relative;
+  padding-block: clamp(4rem, 9vw, 8.5rem);
+  background:
+    radial-gradient(120% 80% at 50% 0%, rgba(255, 255, 255, 0.32), transparent 60%),
+    var(--paper);
+  border-block: var(--rule);
+  scroll-margin-top: 72px;
+}
+
+.road-journey__head {
+  max-width: 52rem;
+}
+
+.road-journey__head .eyebrow {
+  color: var(--clay);
+}
+
+.road-journey__title {
+  margin: 0.65rem 0 0;
+  font-size: var(--step-4);
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.road-journey__title em {
+  font-style: italic;
+  color: var(--clay);
+}
+
+.road-journey__lede {
+  max-width: 46ch;
+  margin: 1.1rem 0 0;
+  color: var(--ink-soft);
+  font-size: var(--step-0);
+  line-height: 1.65;
+}
+
+/* progress read-out */
+
+.road-journey__hud {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 0.55rem 1.5rem;
+  margin-top: clamp(1.75rem, 3.5vw, 3rem);
+  padding: 0.85rem 0 1rem;
+  border-top: 1px solid var(--paper-edge);
+}
+
+.road-journey__hud-current {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.1rem 0.7rem;
+  min-width: 0;
+}
+
+.road-journey__hud-label {
+  flex-basis: 100%;
+  font-family: var(--mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.road-journey__hud-year {
+  font-family: var(--serif);
+  font-size: clamp(1.7rem, 2.6vw, 2.3rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--clay);
+  font-variant-numeric: tabular-nums;
+}
+
+.road-journey__hud-stop {
+  font-family: var(--serif);
+  font-size: 1.02rem;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.road-journey__count {
+  font-family: var(--mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.14em;
+  color: var(--ink-faint);
+  font-variant-numeric: tabular-nums;
+}
+
+.road-journey__meter {
+  grid-column: 1 / -1;
+  height: 2px;
+  background: var(--paper-edge);
+  overflow: hidden;
+}
+
+.road-journey__meter span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(to right, var(--clay), var(--clay-deep));
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+/* the map */
+
+.road-journey__map {
+  --rail-x: 10px;
+  position: relative;
+  width: 100%;
+  max-width: 1180px;
+  aspect-ratio: 6 / 5;
+  margin: clamp(0.75rem, 2vw, 1.5rem) auto 0;
+}
+
+.road-journey__road {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.road-journey__road-edge,
+.road-journey__road-fill,
+.road-journey__road-line {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.road-journey__road-edge {
+  stroke: #d6c3a0;
+  stroke-width: 66;
+}
+
+.road-journey__road-fill {
+  stroke: #ebdfc8;
+  stroke-width: 56;
+}
+
+.road-journey__road-line {
+  stroke: rgba(26, 38, 32, 0.5);
+  stroke-width: 2.4;
+  stroke-dasharray: 13 20;
+}
+
+.road-journey__car {
+  position: absolute;
+  top: 15%;
+  left: 15%;
+  z-index: 3;
+  width: clamp(34px, 4vw, 48px);
+  pointer-events: none;
+  filter: drop-shadow(0 8px 6px rgba(26, 38, 32, 0.22));
+  will-change: left, top, transform;
+}
+
+.road-journey__car svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.road-journey__finish {
+  position: absolute;
+  left: 90%;
+  top: 85%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--clay);
+  z-index: 2;
+}
+
+.road-journey__finish::before {
+  content: '';
+  width: 26px;
+  height: 2px;
+  background: currentColor;
+}
+
+.road-journey__finish-arrow {
+  font-family: var(--serif);
+  font-size: 1.6rem;
+  line-height: 1;
+}
+
+/* milestones */
+
+.road-journey__stops {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.road-stop {
+  position: absolute;
+  left: var(--stop-x);
+  top: var(--stop-y);
+  width: clamp(148px, 17vw, 202px);
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  pointer-events: none;
+}
+
+.road-stop__dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--paper);
+  box-shadow:
+    0 0 0 2px var(--clay),
+    0 0 0 5px var(--paper),
+    0 8px 16px -6px rgba(26, 38, 32, 0.45);
+  transition: background 0.45s var(--ease), box-shadow 0.45s var(--ease),
+    transform 0.45s var(--ease);
+}
+
+.road-stop[data-state='passed'] .road-stop__dot {
+  background: var(--forest);
+  box-shadow:
+    0 0 0 2px var(--forest),
+    0 0 0 5px var(--paper);
+}
+
+.road-stop[data-state='active'] .road-stop__dot {
+  background: var(--clay);
+  transform: scale(1.18);
+  box-shadow:
+    0 0 0 2px var(--clay-deep),
+    0 0 0 5px var(--paper),
+    0 0 0 10px rgba(196, 90, 50, 0.14);
+}
+
+.road-stop__text {
+  margin-top: 0.85rem;
+  opacity: 0.42;
+  transform: translateY(7px);
+  transition: opacity 0.6s var(--ease), transform 0.6s var(--ease);
+}
+
+.road-stop[data-state='passed'] .road-stop__text,
+.road-stop[data-state='active'] .road-stop__text {
+  opacity: 1;
+  transform: none;
+}
+
+.road-stop__year {
+  display: block;
+  font-family: var(--serif);
+  font-size: clamp(1.65rem, 2.7vw, 2.55rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  color: var(--ink-faint);
+  font-variant-numeric: tabular-nums;
+  transition: color 0.45s var(--ease);
+}
+
+.road-stop[data-state='active'] .road-stop__year {
+  color: var(--clay);
+}
+
+.road-stop[data-state='passed'] .road-stop__year {
+  color: var(--forest);
+}
+
+.road-stop h3 {
+  margin: 0.32rem 0 0.32rem;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(0.96rem, 1.1vw, 1.13rem);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.road-stop p {
+  margin: 0;
+  font-size: clamp(0.75rem, 0.82vw, 0.86rem);
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+
+/* destination message, summaries and link */
+
+.road-journey__final {
+  max-width: 42rem;
+  margin: clamp(1.75rem, 3.5vw, 2.75rem) auto 0;
+  text-align: center;
+  font-family: var(--serif);
+  font-size: var(--step-2);
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  opacity: 0.38;
+  transform: translateY(10px);
+  transition: opacity 0.9s var(--ease), transform 0.9s var(--ease);
+}
+
+.road-journey__final span {
+  display: block;
+  margin-bottom: 0.55rem;
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--clay);
+}
+
+.road-journey[data-complete='true'] .road-journey__final {
+  opacity: 1;
+  transform: none;
+}
+
+.road-journey__summary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(1.25rem, 2.5vw, 2.5rem);
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+
+.road-summary {
+  border-top: 3px solid var(--clay);
+  padding-top: 1rem;
+}
+
+.road-summary--forest {
+  border-color: var(--forest);
+}
+
+.road-summary--marigold {
+  border-color: var(--marigold);
+}
+
+.road-summary--earth {
+  border-color: var(--earth);
+}
+
+.road-summary__range {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.13em;
+  color: var(--ink-faint);
+  font-variant-numeric: tabular-nums;
+}
+
+.road-summary p {
+  margin: 0.55rem 0 0;
+  font-family: var(--serif);
+  font-size: clamp(1rem, 1.4vw, 1.2rem);
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.road-journey__cta {
+  display: flex;
+  justify-content: center;
+  margin-top: clamp(2rem, 4vw, 3.25rem);
+}
+
+/* tablet tightening */
+
+@media (min-width: 900px) and (max-width: 1150px) {
+  .road-stop {
+    width: clamp(138px, 16vw, 172px);
+  }
+
+  .road-stop p {
+    font-size: 0.75rem;
+  }
+}
+
+/* mobile: one vertical road, milestones stacked */
+
+@media (max-width: 899px) {
+  .road-journey {
+    padding-block: clamp(3rem, 10vw, 5rem);
+  }
+
+  .road-journey__map {
+    aspect-ratio: auto;
+    margin-top: 1.5rem;
+    padding-bottom: 0.5rem;
+  }
+
+  .road-journey__map::before {
+    content: '';
+    position: absolute;
+    top: 1rem;
+    bottom: 3.5rem;
+    left: var(--rail-x);
+    width: 2px;
+    transform: translateX(-50%);
+    background-image: repeating-linear-gradient(
+      to bottom,
+      rgba(26, 38, 32, 0.32) 0 8px,
+      transparent 8px 17px
+    );
+  }
+
+  .road-journey__road,
+  .road-journey__finish {
+    display: none;
+  }
+
+  .road-journey__stops {
+    position: relative;
+    inset: auto;
+    padding-left: 2.75rem;
+  }
+
+  .road-stop {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: auto;
+    transform: none;
+    display: block;
+    text-align: left;
+    padding-bottom: 2.4rem;
+  }
+
+  .road-stop:last-child {
+    padding-bottom: 0;
+  }
+
+  .road-stop__dot {
+    position: absolute;
+    top: 0.45rem;
+    left: calc(var(--rail-x) - 2.75rem);
+    transform: translateX(-50%);
+  }
+
+  .road-stop[data-state='active'] .road-stop__dot {
+    transform: translateX(-50%) scale(1.18);
+  }
+
+  .road-stop__text {
+    margin-top: 0;
+    opacity: 1;
+    transform: none;
+  }
+
+  .road-stop h3 {
+    font-size: 1.05rem;
+  }
+
+  .road-stop p {
+    max-width: 36ch;
+    font-size: 0.85rem;
+  }
+
+  .road-journey__car {
+    width: 30px;
+  }
+
+  .road-journey__hud {
+    align-items: start;
+  }
+
+  .road-journey__hud-stop {
+    flex: 1 1 100%;
+    white-space: normal;
+  }
+
+  .road-journey__count {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: start;
+    padding-top: 0.2rem;
+  }
+
+  .road-journey__summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .road-journey__final {
+    font-size: var(--step-1);
+  }
+}
+
+@media (max-width: 540px) {
+  .road-journey__summary {
+    grid-template-columns: 1fr;
+  }
+
+  .road-journey__cta .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .road-journey__car {
+    display: none;
+  }
+
+  .road-journey__road-edge,
+  .road-journey__road-fill {
+    stroke-dasharray: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+
+  .road-journey__road-line {
+    opacity: 0.55 !important;
+  }
+
+  .road-stop__text {
+    opacity: 1;
+    transform: none;
+  }
+
+  .road-journey__final {
+    opacity: 1;
+    transform: none;
+  }
+}
