@@ -3,6 +3,7 @@ import { CONTACT, img } from '../content/site'
 import { SCHOOLS, HIGHLIGHTS } from '../content/umang'
 import { GOCM_FACTS } from '../content/gocm'
 import { CTABand, Figure, Marquee, Quote, SectionHead, Stats } from '../components/ui'
+import { RoadJourney } from '../components/RoadJourney'
 
 const DIFFERENT = [
   {
@@ -145,6 +146,8 @@ export function Home() {
           </div>
         </div>
       </section>
+
+      <RoadJourney showSummary />
 
       <section className="section tone-paper-deep">
         <div className="shell">

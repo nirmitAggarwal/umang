@@ -4,13 +4,13 @@ import { img } from '../../content/site'
 import {
   EVENTS,
   HIGHLIGHTS,
-  JOURNEY,
   LEVELS,
   PHILOSOPHY,
   SCHOOLS,
   TEACHERS,
   TESTIMONIALS,
 } from '../../content/umang'
+import { RoadJourney } from '../../components/RoadJourney'
 import {
   Accordion,
   CTABand,
@@ -28,75 +28,144 @@ const CRUMB = { label: 'Umang', to: '/umang/history' }
 export function History() {
   return (
     <div className="page">
-      <PageHead
-        eyebrow="History & Our Journey"
-        title={<>From 32 children in an orphanage to a rural ecosystem.</>}
-        lede="Fourteen years of experiments, mistakes and children who kept coming back. This is how Umang grew."
-        crumbs={[{ label: 'Umang' }, { label: 'History & Our Journey' }]}
-      />
+      <section className="journey-hero">
+        <div className="shell">
+          <div className="journey-hero__inner">
+            <p className="eyebrow" data-reveal>
+              Our journey at a glance
+            </p>
+            <h1 className="journey-hero__title" data-reveal data-reveal-delay="0.05">
+              From one classroom to a <em>community of learning</em>
+            </h1>
+            <p className="journey-hero__lede" data-reveal data-reveal-delay="0.15">
+              Fourteen years of experiments, mistakes and children who kept coming back.
+              This is how a question asked in an orphanage in Ganaur became a network of
+              schools, pathshalas and village learning centres.
+            </p>
+            <div className="journey-hero__actions" data-reveal data-reveal-delay="0.2">
+              <a
+                className="btn btn--clay"
+                href="#journey"
+                onClick={(event) => {
+                  event.preventDefault()
+                  document
+                    .getElementById('journey')
+                    ?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+                }}
+              >
+                Travel the timeline
+              </a>
+              <Link className="btn btn--ghost" to="/umang/our-work">
+                Our work today
+              </Link>
+            </div>
+          </div>
+
+          <div className="journey-collage">
+            <figure className="journey-tile journey-tile--image" data-reveal>
+              <img
+                src={img('children-mud')}
+                alt="Two young children sitting together on the ground outside"
+                loading="lazy"
+              />
+              <figcaption>Ganaur · the early years</figcaption>
+            </figure>
+
+            <div className="journey-tile journey-tile--forest" data-reveal data-reveal-delay="0.06">
+              <span className="journey-tile__kicker">2012</span>
+              <span className="journey-tile__big">32</span>
+              <p>children and two teachers in an orphanage — the first classroom.</p>
+            </div>
+
+            <div className="journey-tile journey-tile--clay" data-reveal data-reveal-delay="0.12">
+              <span className="journey-tile__kicker">A belief</span>
+              <span className="journey-tile__big">
+                One child,
+                <br />
+                one <em>voice</em>.
+              </span>
+              <p>Democracy practised daily, not taught as a lesson.</p>
+            </div>
+
+            <figure
+              className="journey-tile journey-tile--image"
+              data-reveal
+              data-reveal-delay="0.18"
+            >
+              <img
+                src={img('classroom-circle')}
+                alt="A circle of children and teachers sitting together on colourful mats"
+                loading="lazy"
+              />
+              <figcaption>Learning in a circle · no front of the class</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
 
       <section className="section shell">
-        <div className="grid-2" style={{ alignItems: 'center' }}>
-          <Figure
-            src={img('children-mud')}
-            alt="Two young children sitting together on the ground outside"
-            caption="Somewhere in the early years"
-            ratio="square"
-          />
-          <div data-reveal>
+        <div className="lead-block">
+          <div className="lead-block__label" data-reveal>
             <p className="eyebrow">Where it began</p>
-            <h2 style={{ fontSize: 'var(--step-3)' }}>
+          </div>
+          <div>
+            <p className="big-statement" data-reveal>
               A simple question about who school is for.
+            </p>
+            <div className="grid-2" style={{ marginTop: 'clamp(2rem, 4vw, 3rem)' }}>
+              <div className="prose" data-reveal>
+                <p>
+                  Disha Trust was registered in 2012 in Ganaur, Haryana. It began with 32
+                  children and two teachers at an orphanage, and with a question that still
+                  guides it: how can education become meaningful, accessible and dignified
+                  for children whose circumstances keep them at the margins?
+                </p>
+                <p>
+                  That early work with children from underserved communities slowly grew
+                  into Umang, a school willing to experiment with child-centred,
+                  participatory ways of learning.
+                </p>
+                <p>
+                  What began as one borrowed room is now a connected ecosystem — a
+                  democratic school, ten Maati Pathshalas at brick kilns, early learning
+                  centres in villages, and a school taking root in Rakshera.
+                </p>
+              </div>
+              <Figure
+                src={img('chalkboard')}
+                alt="A child writing on a chalkboard in a classroom"
+                caption="The classroom is a place to ask, not to recite"
+                ratio="portrait"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <RoadJourney showHeading={false} />
+
+      <section className="section tone-forest">
+        <div className="shell grid-2" style={{ alignItems: 'center' }}>
+          <div data-reveal>
+            <p className="eyebrow">Today</p>
+            <h2 style={{ fontSize: 'var(--step-3)' }}>
+              One journey, many stages of a child’s life.
             </h2>
             <div className="prose" style={{ marginTop: '1.2rem' }}>
               <p>
-                Disha Trust was registered in 2012 in Ganaur, Haryana. It began with 32
-                children and two teachers at an orphanage, and with a question that still
-                guides it: how can education become meaningful, accessible and dignified for
-                children whose circumstances keep them at the margins?
-              </p>
-              <p>
-                That early work with children from underserved communities slowly grew into
-                Umang, a school willing to experiment with child-centred, participatory ways
-                of learning.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="section tone-paper-deep">
-        <div className="shell">
-          <SectionHead eyebrow="The journey" title="Year by year." />
-          <div className="timeline" style={{ marginTop: 'clamp(2rem, 4vw, 3rem)' }}>
-            {JOURNEY.map((entry) => (
-              <article className="timeline-item" key={entry.year + entry.title} data-reveal>
-                <span className="timeline-item__year">{entry.year}</span>
-                <h3>{entry.title}</h3>
-                <p>{entry.text}</p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="shell grid-2">
-          <div data-reveal>
-            <p className="eyebrow">Today</p>
-            <h2 style={{ fontSize: 'var(--step-3)' }}>One journey, many stages of a child’s life.</h2>
-            <div className="prose" style={{ marginTop: '1.2rem' }}>
-              <p>
                 Across Ganaur block in Sonipat and Samalkha block in Panipat, Disha’s
-                programmes meet children at each stage: early childhood centres in Ganaur, Bega
-                and Rakshera; the Umang Democratic School; Maati Pathshalas for migrant
-                children; Bal Panchayat, a library and sport for government-school children;
-                and the Umang Rural Fellowship for young women.
+                programmes meet children at each stage: early childhood centres in Ganaur,
+                Bega and Rakshera; the Umang Democratic School; Maati Pathshalas for
+                migrant children; Bal Panchayat, a library and sport for government-school
+                children; and the Umang Rural Fellowship for young women.
               </p>
             </div>
             <div className="hero__actions">
-              <Link className="btn btn--ghost" to="/umang/our-work">
+              <Link className="btn btn--clay" to="/umang/our-work">
                 Our work today
+              </Link>
+              <Link className="btn btn--ghost" to="/generation-of-change-makers">
+                The Rakshera school
               </Link>
             </div>
           </div>
@@ -108,6 +177,14 @@ export function History() {
           />
         </div>
       </section>
+
+      <CTABand
+        eyebrow="Be part of the next mile"
+        title={<>The road from 2012 was built by people who showed up.</>}
+        text="Teach for a term, fund a classroom, or visit us in Ganaur. The next chapter of this journey is still being written."
+        primary={{ to: '/support', label: 'Support Umang' }}
+        secondary={{ to: '/connect/volunteer', label: 'Volunteer with us' }}
+      />
     </div>
   )
 }
