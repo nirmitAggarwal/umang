@@ -49,16 +49,27 @@ const PLANS = [
   },
 ]
 
+const PARTNERS = [
+  'Akanksha Foundation',
+  'The Circle',
+  'The Agency Collective',
+  'Learning Initiatives for India',
+  'Ashoka University',
+  'Jindal Institute of Behavioural Sciences',
+  'Varitra Foundation',
+  'Claylab',
+  'Self Reliant India',
+  'Haryana Shiksha Manch',
+]
+
 export function Home() {
   return (
     <div className="page">
-      <section className="hero hero--bleed">
+      <section className="hero hero--bleed hero--painting">
         <img
           className="hero__bg"
-          src={img('circle-rope')}
-          alt="Children sitting in a circle on the ground, holding a rope together"
-          data-parallax="8"
-          style={{ height: '112%' }}
+          src={img('hero-tree-painting')}
+          alt="A painting of a large green tree with four children beneath it, lettered U, M, A and N, surrounded by doves, a globe and an Indian tricolour ribbon"
         />
         <div className="shell">
           <p className="eyebrow" data-reveal>
@@ -292,6 +303,21 @@ export function Home() {
         </div>
       </section>
 
+      <section className="section section--edge">
+        <div className="shell">
+          <SectionHead
+            eyebrow="Partners"
+            title="Learning alongside."
+            text="Schools, universities and networks that strengthen practice and take it beyond Umang."
+          />
+          <ul className="partner-tiles">
+            {PARTNERS.map((name) => (
+              <li key={name}>{name}</li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
       {/* Change Makers spotlight */}
       <section className="section" style={{ paddingBottom: 0 }}>
         <div className="shell">
@@ -394,7 +420,7 @@ export function Home() {
         title={<>The school goes where the children are. Help us keep going.</>}
         text={
           <>
-            ₹1,000 a month keeps a child in school. ₹40 lakh by March 2027 builds the first
+            ₹1,000 a month keeps a child in school. ₹1 crore by March 2027 builds the first
             classrooms in Rakshera. Bank details, membership and volunteering are on the
             support page.
           </>

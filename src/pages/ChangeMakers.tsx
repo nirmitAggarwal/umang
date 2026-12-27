@@ -90,7 +90,7 @@ export function ChangeMakers() {
       </section>
 
       {/* philosophy */}
-      <section className="section gocm-band">
+      <section className="section gocm-band tone-forest">
         <div className="shell">
           <div className="split-heading">
             <div data-reveal>
@@ -226,7 +226,7 @@ export function ChangeMakers() {
       </section>
 
       {/* campus */}
-      <section className="section gocm-band">
+      <section className="section gocm-band tone-forest">
         <div className="shell">
           <SectionHead
             eyebrow="The campus"
@@ -279,7 +279,7 @@ export function ChangeMakers() {
               label={
                 <>
                   <span>₹30 lakh invested</span>
-                  <span>₹40 lakh target · March 2027</span>
+                  <span>₹1 crore target · March 2027</span>
                 </>
               }
             />
@@ -326,7 +326,7 @@ export function ChangeMakers() {
         <div className="shell">
           <Stats
             items={[
-              { value: '₹40 L', label: 'Target by March 2027' },
+              { value: '₹1 Cr', label: 'Target by March 2027' },
               { value: '₹30 L', label: 'Already invested' },
               { value: 'N–2', label: 'Opening grades, April 2027' },
               { value: '12', label: 'Grades in the long term' },

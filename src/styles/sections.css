@@ -185,6 +185,44 @@
   color: var(--paper);
 }
 
+/* hero variant: painting banner above a dark text block */
+.hero--painting {
+  display: block;
+  min-height: 0;
+  padding-block: 0;
+  background: var(--forest-deep);
+}
+
+.hero--painting::before {
+  display: none;
+}
+
+.hero--painting .hero__bg {
+  position: relative;
+  inset: auto;
+  width: 100%;
+  height: clamp(220px, 40vw, 520px);
+  object-fit: cover;
+  object-position: 50% 46%;
+}
+
+.hero--painting > .shell {
+  padding-block: clamp(2.5rem, 6vw, 5rem) clamp(2rem, 5vw, 4rem);
+}
+
+.hero--painting .hero__meta {
+  border-top-color: rgba(245, 239, 226, 0.22);
+}
+
+.hero--painting .hero__meta dt {
+  color: #cfd9c9;
+}
+
+.hero--painting .btn--ghost {
+  border-color: rgba(245, 239, 226, 0.45);
+  color: var(--paper);
+}
+
 /* page header (interior pages) */
 .page-head {
   padding-block: clamp(2.5rem, 6vw, 5rem) clamp(1.5rem, 3vw, 2.5rem);
@@ -310,9 +348,12 @@ figcaption {
   line-height: 1.6;
 }
 
-.tone-forest figcaption,
 .tone-clay figcaption {
   color: #a9b6a5;
+}
+
+.tone-forest figcaption {
+  color: #dbe4d5;
 }
 
 /* photo pair / collage */
@@ -396,9 +437,12 @@ figcaption {
   line-height: 1.5;
 }
 
-.tone-forest .stat__label,
 .tone-clay .stat__label {
   color: rgba(245, 239, 226, 0.7);
+}
+
+.tone-forest .stat__label {
+  color: rgba(245, 239, 226, 0.9);
 }
 
 /* lists of practice / features */
@@ -442,7 +486,32 @@ figcaption {
 }
 
 .tone-forest .feature-row p {
-  color: #cdd8c7;
+  color: #dbe4d5;
+}
+
+.tone-forest .feature-row__num,
+.tone-forest .card__num,
+.tone-forest .media-card__meta,
+.tone-forest .timeline-item__year {
+  color: var(--paper);
+}
+
+.value-row {
+  grid-template-columns: auto 1fr;
+  gap: 0.4rem 1.1rem;
+  align-items: start;
+}
+
+.value-row__icon {
+  display: inline-flex;
+  width: 1.9rem;
+  height: 1.9rem;
+  color: var(--clay);
+}
+
+.value-row__icon svg {
+  width: 100%;
+  height: 100%;
 }
 
 /* numbered card grid */
@@ -500,7 +569,7 @@ figcaption {
 }
 
 .tone-forest .card p {
-  color: #c7d2c1;
+  color: #dbe4d5;
 }
 
 /* image-led cards */
@@ -544,6 +613,29 @@ figcaption {
   color: var(--clay);
 }
 
+.partner-tiles {
+  list-style: none;
+  margin: clamp(2rem, 4vw, 3rem) 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1px;
+  background: rgba(26, 38, 32, 0.16);
+  border: 1px solid rgba(26, 38, 32, 0.16);
+}
+
+.partner-tiles li {
+  background: var(--paper);
+  padding: clamp(1.1rem, 2vw, 1.6rem);
+  min-height: 5.5rem;
+  display: flex;
+  align-items: center;
+  font-family: var(--serif);
+  font-size: var(--step-1);
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
 /* quote */
 .quote {
   margin: 0;
@@ -574,6 +666,19 @@ figcaption {
   font-size: clamp(1.8rem, 4.2vw, 3.4rem);
   line-height: 1.1;
   color: var(--ink);
+}
+
+.tone-forest .quote {
+  border-left-color: var(--paper);
+}
+
+.tone-forest .quote blockquote,
+.tone-forest .quote--big blockquote {
+  color: var(--paper);
+}
+
+.tone-forest .quote figcaption {
+  color: #dbe4d5;
 }
 
 /* timeline */
@@ -854,7 +959,7 @@ figcaption {
 
 .give-card--feature .give-card__label,
 .give-card--feature .give-card__amount {
-  color: var(--marigold);
+  color: var(--paper);
 }
 
 .give-card__label {
@@ -1136,7 +1241,7 @@ figcaption {
   font-size: 0.58rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: rgba(247, 242, 230, 0.65);
+  color: rgba(247, 242, 230, 0.9);
   margin-top: 0.5rem;
   line-height: 1.5;
 }
@@ -1163,7 +1268,7 @@ figcaption {
   font-family: var(--mono);
   font-size: 0.62rem;
   letter-spacing: 0.16em;
-  color: var(--marigold);
+  color: var(--paper);
 }
 
 .pillar h3 {
@@ -1221,7 +1326,7 @@ figcaption {
 
 .dark .milestone__state,
 .gocm-band .milestone__state {
-  color: var(--marigold);
+  color: var(--paper);
 }
 
 .gocm-band .milestone,
@@ -1300,7 +1405,7 @@ figcaption {
 }
 
 .tone-forest .site-note {
-  color: #c6d2c0;
+  color: #dbe4d5;
 }
 
 .marquee {
@@ -1571,6 +1676,10 @@ figcaption {
 
 .journey-tile--forest {
   background: var(--forest);
+  color: var(--paper);
+}
+
+.journey-tile--forest .journey-tile__big em {
   color: var(--paper);
 }
 

@@ -7,10 +7,12 @@ export function Footer() {
       <div className="shell">
         <div className="footer-grid">
           <div>
-            <p className="footer-brand">
-              Umang
-              <span>A democratic school · Disha Trust</span>
-            </p>
+            <div className="footer-brand">
+              <div className="footer-logo">
+                <img src="/media/umang-logo.png" alt="" loading="lazy" />
+              </div>
+              <span>Disha Trust</span>
+            </div>
             <p className="footer-note">
               An alternative education school practising democratic values to make them a
               lived reality in society. Working with children in Ganaur, Sonipat since 2012.

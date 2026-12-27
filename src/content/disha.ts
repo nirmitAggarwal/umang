@@ -64,12 +64,14 @@ export const ADVISORS = [
   },
 ]
 
-export const VALUES = [
-  { title: 'Equity', text: 'Every child can learn. Circumstances, not capability, decide who gets left behind.' },
-  { title: 'Justice', text: 'Education is a right, not a service sold to those who can pay.' },
-  { title: 'Dignity', text: 'Children keep their self-respect, in and out of the classroom.' },
-  { title: 'Freedom', text: 'No fear of punishment or judgement; freedom to ask and to disagree.' },
-  { title: 'Love', text: 'Relationships come first. A child who feels cared for learns.' },
+export type ValueIcon = 'equity' | 'justice' | 'dignity' | 'freedom' | 'love'
+
+export const VALUES: { title: string; text: string; icon: ValueIcon }[] = [
+  { title: 'Equity', icon: 'equity', text: 'Every child can learn. Circumstances, not capability, decide who gets left behind.' },
+  { title: 'Justice', icon: 'justice', text: 'Education is a right, not a service sold to those who can pay.' },
+  { title: 'Dignity', icon: 'dignity', text: 'Children keep their self-respect, in and out of the classroom.' },
+  { title: 'Freedom', icon: 'freedom', text: 'No fear of punishment or judgement; freedom to ask and to disagree.' },
+  { title: 'Love', icon: 'love', text: 'Relationships come first. A child who feels cared for learns.' },
 ]
 
 export const THEORY_OF_CHANGE = [

@@ -271,7 +271,7 @@ export function Pathshala() {
               </p>
               <p>
                 Through Umang Pathshala we provide a safe space and friendly environment inside
-                the brick factory: skill-based lessons and games alongside academics, with
+                the brick kiln: skill-based lessons and games alongside academics, with
                 additional emphasis on nutrition and hygiene.
               </p>
               <p>

@@ -290,13 +290,8 @@ export function Header() {
       <header className="site-header" data-scrolled={scrolled}>
         <div className="shell header-inner">
           <Link className="brand" to="/" aria-label="Umang Haryana — home">
-            <span className="brand__glyph" aria-hidden="true">
-              उ
-            </span>
-            <span className="brand__text">
-              <span className="brand__mark">Umang</span>
-              <span className="brand__sub">Disha Trust · Ganaur, Haryana</span>
-            </span>
+            <img className="brand__logo" src="/media/umang-logo.png" alt="" />
+            <span className="brand__sub">Disha Trust · Ganaur, Haryana</span>
           </Link>
 
           <nav className="nav-desktop" aria-label="Primary">

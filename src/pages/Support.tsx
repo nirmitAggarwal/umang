@@ -58,7 +58,7 @@ export function Support() {
         eyebrow="Support Us"
         title={
           <>
-            ₹40 lakh by March 2027 builds the first
+            ₹1 crore by March 2027 builds the first
             <br />
             classrooms in Rakshera.
           </>
@@ -84,7 +84,7 @@ export function Support() {
               label={
                 <>
                   <span>₹30 lakh invested to date</span>
-                  <span>₹40 lakh target · March 2027</span>
+                  <span>₹1 crore target · March 2027</span>
                 </>
               }
             />
@@ -250,7 +250,7 @@ export function Support() {
               Donations fund the annual shortfall between what parents can contribute and what
               the schools cost to run — and every classroom we build.
             </p>
-            <p className="small" style={{ color: '#a9b6a5' }}>
+            <p className="small">
               Registration and compliance documents are available on request. Write to us.
             </p>
           </div>

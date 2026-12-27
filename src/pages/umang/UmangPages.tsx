@@ -562,7 +562,7 @@ export function OutOfSchool() {
             350 children who could not go to school. So the school went to them.
           </h1>
           <p className="hero__lede" style={{ marginTop: '1.5rem' }} data-reveal data-reveal-delay="0.15">
-            Their parents migrated to work at brick factories. Umang’s teachers went with
+            Their parents migrated to work at brick kilns. Umang’s teachers went with
             them — and will keep going when the families move again.
           </p>
         </div>
@@ -575,7 +575,7 @@ export function OutOfSchool() {
           </div>
           <div>
             <p className="big-statement" data-reveal>
-              Brick factories are one of the most exploitative forms of child labour in India.
+              Brick kilns are one of the most exploitative forms of child labour in India.
             </p>
             <div className="prose" style={{ marginTop: 'clamp(1.5rem, 3vw, 2.5rem)' }} data-reveal>
               <p>
@@ -818,6 +818,12 @@ export function Alumni() {
               alt="A girl smiling at the camera"
               caption="Umang, Ganaur"
               ratio="tall"
+            />
+            <Figure
+              src={img('alumni-kamla-bhasin')}
+              alt="An older woman with white hair standing with three young women outdoors"
+              caption="Alumni with Kamla Bhasin"
+              ratio="wide"
             />
             <div className="notice">
               <strong>Are you an alum?</strong>

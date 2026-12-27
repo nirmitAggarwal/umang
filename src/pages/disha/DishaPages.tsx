@@ -1,9 +1,50 @@
+import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { img } from '../../content/site'
-import { ADVISORS, INTERVENTIONS, THEORY_OF_CHANGE, TRUSTEES, VALUES } from '../../content/disha'
+import { ADVISORS, INTERVENTIONS, THEORY_OF_CHANGE, TRUSTEES, VALUES, type ValueIcon } from '../../content/disha'
 import { CTABand, Figure, PageHead, Quote, SectionHead, Stats } from '../../components/ui'
 
 const CRUMB = { label: 'Disha Trust', to: '/disha-trust' }
+
+const VALUE_ICONS: Record<ValueIcon, ReactNode> = {
+  equity: (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M12 4v16" />
+      <path d="M5 20h14" />
+      <path d="M4 7h16" />
+      <path d="M6 7 3 13a3 3 0 0 0 6 0L6 7z" />
+      <path d="M18 7l-3 6a3 3 0 0 0 6 0l-3-6z" />
+    </svg>
+  ),
+  justice: (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M4 21h16" />
+      <path d="M5 8h14" />
+      <path d="M6 21V8" />
+      <path d="M12 21V8" />
+      <path d="M18 21V8" />
+      <path d="M4 8l8-4 8 4" />
+    </svg>
+  ),
+  dignity: (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+      <circle cx="12" cy="7" r="3" />
+      <path d="M6 21a6 6 0 0 1 12 0" />
+    </svg>
+  ),
+  freedom: (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+      <rect x="5" y="11" width="14" height="10" rx="2" />
+      <path d="M8 11V7a4 4 0 0 1 7.5-1.5" />
+      <circle cx="12" cy="16" r="1" />
+    </svg>
+  ),
+  love: (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z" />
+    </svg>
+  ),
+}
 
 export function AboutDisha() {
   return (
@@ -198,10 +239,21 @@ export function VisionMission() {
               Five words that are easy to print on a wall and hard to run a school by. Each
               one has a practical meaning here.
             </p>
+            <div style={{ marginTop: 'clamp(1.5rem, 3vw, 2rem)' }}>
+              <Figure
+                src={img('values-circle')}
+                alt="Children and teachers sitting in a wide circle on a school lawn"
+                caption="Learning in a circle — no front of the class"
+                ratio="wide"
+              />
+            </div>
           </div>
           <div className="feature-list" data-reveal data-reveal-delay="0.1">
             {VALUES.map((value) => (
-              <article className="feature-row" key={value.title} style={{ gridTemplateColumns: '1fr' }}>
+              <article className="feature-row value-row" key={value.title}>
+                <span className="value-row__icon" aria-hidden="true">
+                  {VALUE_ICONS[value.icon]}
+                </span>
                 <div>
                   <h3>{value.title}</h3>
                   <p style={{ marginTop: '0.4rem' }}>{value.text}</p>

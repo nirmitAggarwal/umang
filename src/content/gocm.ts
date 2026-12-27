@@ -2,7 +2,7 @@ export const GOCM_FACTS = [
   { value: 'Apr 2027', label: 'Planned opening' },
   { value: 'Nursery–2', label: 'Initial launch grades' },
   { value: 'Grade 12', label: 'Long-term ambition' },
-  { value: '₹40 lakh', label: 'To raise by March 2027' },
+  { value: '₹1 crore', label: 'To raise by March 2027' },
 ]
 
 export const WHY = [
@@ -120,7 +120,7 @@ export const MILESTONES = [
   {
     state: 'In progress',
     done: false,
-    title: 'Raise ₹40 lakh by March 2027',
+    title: 'Raise ₹1 crore by March 2027',
     text: 'Fundraising for the first phase of construction. Approximately ₹30 lakh has already been invested in land and site development.',
   },
   {
