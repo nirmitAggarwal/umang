@@ -223,6 +223,33 @@
   color: var(--paper);
 }
 
+.hero--painting .hero__intro {
+  display: grid;
+  gap: clamp(1.5rem, 4vw, 3rem);
+  grid-template-columns: 1fr;
+  align-items: start;
+}
+
+.hero--painting .hero__photo {
+  width: 100%;
+}
+
+.hero--painting .hero__photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (min-width: 980px) {
+  .hero--painting .hero__intro {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr);
+  }
+
+  .hero--painting .hero__photo {
+    justify-self: end;
+  }
+}
+
 /* page header (interior pages) */
 .page-head {
   padding-block: clamp(2.5rem, 6vw, 5rem) clamp(1.5rem, 3vw, 2.5rem);
@@ -336,6 +363,11 @@ figure {
 
 .frame--tall img {
   aspect-ratio: 4 / 5;
+}
+
+.figure--natural .frame img {
+  aspect-ratio: auto;
+  height: auto;
 }
 
 figcaption {
@@ -780,6 +812,20 @@ figcaption {
 
 .gallery--hero figure:first-child img {
   aspect-ratio: 1 / 1;
+}
+
+.gallery--home {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+@media (min-width: 760px) {
+  .gallery--home {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.gallery--home img {
+  aspect-ratio: 4 / 3;
 }
 
 /* CTA band */

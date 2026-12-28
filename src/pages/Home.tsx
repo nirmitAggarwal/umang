@@ -80,18 +80,28 @@ export function Home() {
             <br />
             every child a <em>voice</em>.
           </h1>
-          <p className="hero__lede" data-reveal data-reveal-delay="0.15">
-            Umang is an alternative education school where democratic values are not taught
-            but practised — in classrooms, in elections, in the garden, and in the villages
-            around us.
-          </p>
-          <div className="hero__actions" data-reveal data-reveal-delay="0.2">
-            <Link className="btn btn--clay" to="/support">
-              Support Umang
-            </Link>
-            <Link className="btn btn--ghost" to="/umang/history">
-              Our journey
-            </Link>
+          <div className="hero__intro">
+            <div>
+              <p className="hero__lede" data-reveal data-reveal-delay="0.15">
+                Umang is an alternative education school where democratic values are not taught
+                but practised — in classrooms, in elections, in the garden, and in the villages
+                around us.
+              </p>
+              <div className="hero__actions" data-reveal data-reveal-delay="0.2">
+                <Link className="btn btn--clay" to="/support">
+                  Support Umang
+                </Link>
+                <Link className="btn btn--ghost" to="/umang/history">
+                  Our journey
+                </Link>
+              </div>
+            </div>
+            <figure className="hero__photo" data-reveal data-reveal-delay="0.22">
+              <img
+                src={img('tree-students')}
+                alt="Children sitting among the branches of a large leafy tree, with more children standing below and backpacks resting at its base"
+              />
+            </figure>
           </div>
           <dl className="hero__meta" data-reveal data-reveal-delay="0.28">
             <div>
@@ -147,10 +157,11 @@ export function Home() {
               </div>
               <div data-reveal data-reveal-delay="0.1">
                 <Figure
-                  src={img('classroom-circle')}
-                  alt="A circle of children and teachers sitting together on colourful mats"
+                  src={img('classroom-feet')}
+                  alt="Children and adults seated in a circle on a red floor with the soles of their feet meeting in the centre, a blackboard behind them"
                   caption="Learning in a circle — no front of the class"
                   ratio="square"
+                  className="figure--natural"
                 />
               </div>
             </div>
@@ -277,14 +288,15 @@ export function Home() {
             </div>
             <div className="collage collage--offset" style={{ alignItems: 'start' }}>
               <Figure
-                src={img('vote-boxes')}
-                alt="Ballot boxes labelled with class groups for the student council election"
+                src={img('election-board')}
+                alt="Children in red school shirts beside a colourful handmade sign that reads Students Council Election"
                 ratio="square"
+                className="figure--natural"
                 caption="One child, one vote"
               />
               <Figure
-                src={img('vote-girl')}
-                alt="A student showing her inked finger after voting"
+                src={img('cast-your-vote')}
+                alt="Four children in red school shirts smiling in front of a hand-painted Cast Your election backdrop, two of them showing fingers marked with ink"
                 ratio="square"
                 caption="Inked fingers, real mandates"
               />
@@ -336,9 +348,9 @@ export function Home() {
         <div style={{ marginTop: 'clamp(2rem, 4vw, 3rem)' }} data-reveal>
           <div className="frame" style={{ maxHeight: '70vh', overflow: 'hidden' }}>
             <img
-              src={img('campus-ground')}
-              alt="The school grounds and playground"
-              style={{ width: '100%', height: 'clamp(320px, 60vh, 620px)', objectFit: 'cover' }}
+              src={img('meadow-assembly')}
+              alt="A child speaking into a microphone at a desk while children sit on the grass in a wide circle around him, with tall hedges behind"
+              style={{ width: '100%', height: 'clamp(320px, 60vh, 620px)', objectFit: 'cover', objectPosition: '50% 80%' }}
             />
           </div>
         </div>
@@ -410,6 +422,43 @@ export function Home() {
                   Read more
                 </Link>
               </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section section--tight">
+        <div className="shell">
+          <div className="gallery gallery--home">
+            {[
+              {
+                src: 'storytime',
+                alt: 'A teacher holding up an illustrated card to a circle of children sitting on grass outdoors',
+              },
+              {
+                src: 'gardeners',
+                alt: 'Two children crouching in a garden bed and loosening soil around small plants with hand tools, with an adult and other people behind them',
+              },
+              {
+                src: 'holi',
+                alt: 'Two children with faces and clothes covered in pink, orange and yellow powder, one touching the other on the cheek',
+              },
+              {
+                src: 'garden-circle',
+                alt: 'A teacher standing beside a small tree on a lawn with a group of children, some holding papers',
+              },
+              {
+                src: 'stage-performance',
+                alt: 'Children in red kurtas and white sashes on a stage, one lifted above the others with a raised fist, a projection screen behind them',
+              },
+              {
+                src: 'yumna-track',
+                alt: 'A long line of children standing along the edge of a body of water, reflected in the calm surface under a clear sky',
+              },
+            ].map((photo) => (
+              <figure key={photo.src}>
+                <img src={img(photo.src)} alt={photo.alt} loading="lazy" />
+              </figure>
             ))}
           </div>
         </div>
