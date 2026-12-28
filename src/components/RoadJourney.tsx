@@ -35,7 +35,9 @@ const SUMMARY = [
 function CarIcon() {
   return (
     <svg viewBox="0 0 64 108" role="presentation" focusable="false">
-      <ellipse cx="32" cy="104" rx="22" ry="4" fill="rgba(26,38,32,0.18)" />
+      {/* soft shadow drawn in the SVG; a CSS drop-shadow repaints on every car move */}
+      <ellipse cx="32" cy="103" rx="24" ry="5" fill="rgba(26,38,32,0.10)" />
+      <ellipse cx="32" cy="103" rx="18" ry="3" fill="rgba(26,38,32,0.16)" />
       <rect x="3" y="18" width="8" height="19" rx="3.5" fill="var(--ink)" />
       <rect x="53" y="18" width="8" height="19" rx="3.5" fill="var(--ink)" />
       <rect x="3" y="71" width="8" height="19" rx="3.5" fill="var(--ink)" />
@@ -134,9 +136,9 @@ export function RoadJourney({ showSummary = false, showHeading = true }: RoadJou
       gsap.set([edge, path], { strokeDasharray: 1, strokeDashoffset: 1 })
       gsap.to([edge, path], {
         strokeDashoffset: 0,
-        duration: 1.7,
-        ease: 'power2.inOut',
-        scrollTrigger: { trigger: map, start: 'top 85%', once: true },
+        duration: 0.6,
+        ease: 'power2.out',
+        scrollTrigger: { trigger: map, start: 'top bottom', once: true },
       })
       if (line) {
         gsap.fromTo(
@@ -144,12 +146,18 @@ export function RoadJourney({ showSummary = false, showHeading = true }: RoadJou
           { autoAlpha: 0 },
           {
             autoAlpha: 0.55,
-            duration: 0.9,
-            delay: 0.7,
+            duration: 0.3,
+            delay: 0.3,
             ease: 'power2.out',
-            scrollTrigger: { trigger: map, start: 'top 85%', once: true },
+            scrollTrigger: { trigger: map, start: 'top bottom', once: true },
           },
         )
+      }
+
+      // viewBox units -> pixels; only re-measured on refresh/resize
+      let scale = 1
+      const measure = () => {
+        scale = map.clientWidth / VIEW_W
       }
 
       const move = (progress: number) => {
@@ -159,8 +167,8 @@ export function RoadJourney({ showSummary = false, showHeading = true }: RoadJou
         const angle = (Math.atan2(ahead.y - point.y, ahead.x - point.x) * 180) / Math.PI
 
         gsap.set(car, {
-          left: `${(point.x / VIEW_W) * 100}%`,
-          top: `${(point.y / VIEW_H) * 100}%`,
+          x: point.x * scale,
+          y: point.y * scale,
           rotation: angle + 90,
           xPercent: -50,
           yPercent: -50,
@@ -173,13 +181,30 @@ export function RoadJourney({ showSummary = false, showHeading = true }: RoadJou
         syncUi(index, progress)
       }
 
+      const proxy = { p: 0 }
+      const smooth = (progress: number) => {
+        gsap.to(proxy, {
+          p: progress,
+          duration: 0.4,
+          ease: 'power2.out',
+          overwrite: true,
+          onUpdate: () => move(proxy.p),
+        })
+      }
+
+      measure()
       move(0)
       ScrollTrigger.create({
         trigger: map,
         start: 'top 68%',
         end: 'bottom 58%',
-        onUpdate: (self) => move(self.progress),
-        onRefresh: (self) => move(self.progress),
+        onUpdate: (self) => smooth(self.progress),
+        onRefresh: (self) => {
+          measure()
+          gsap.killTweensOf(proxy)
+          proxy.p = self.progress
+          move(self.progress)
+        },
       })
     })
 
@@ -194,19 +219,20 @@ export function RoadJourney({ showSummary = false, showHeading = true }: RoadJou
         yPercent: -50,
       })
 
-      const stopCentres = () =>
-        stopEls.map((stop) => {
+      let centres: number[] = []
+      const measure = () => {
+        centres = stopEls.map((stop) => {
           const dot = stop.querySelector<HTMLElement>('.road-stop__dot')
           return stop.offsetTop + (dot?.offsetTop ?? 0) + (dot?.offsetHeight ?? 14) / 2
         })
+      }
 
       const move = (progress: number) => {
-        const centres = stopCentres()
         const first = centres[0] ?? 0
         const last = centres[centres.length - 1] ?? first
         const y = first + (last - first) * progress
 
-        gsap.set(car, { top: y })
+        gsap.set(car, { y })
 
         let index = 0
         for (let i = 0; i < centres.length; i += 1) {
@@ -215,13 +241,30 @@ export function RoadJourney({ showSummary = false, showHeading = true }: RoadJou
         syncUi(index, progress)
       }
 
+      const proxy = { p: 0 }
+      const smooth = (progress: number) => {
+        gsap.to(proxy, {
+          p: progress,
+          duration: 0.4,
+          ease: 'power2.out',
+          overwrite: true,
+          onUpdate: () => move(proxy.p),
+        })
+      }
+
+      measure()
       move(0)
       ScrollTrigger.create({
         trigger: map,
         start: 'top 72%',
         end: 'bottom 68%',
-        onUpdate: (self) => move(self.progress),
-        onRefresh: (self) => move(self.progress),
+        onUpdate: (self) => smooth(self.progress),
+        onRefresh: (self) => {
+          measure()
+          gsap.killTweensOf(proxy)
+          proxy.p = self.progress
+          move(self.progress)
+        },
       })
     })
 
